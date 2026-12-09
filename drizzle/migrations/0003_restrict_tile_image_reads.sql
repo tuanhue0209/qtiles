@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Anyone can read tile images" ON storage.objects;
+CREATE POLICY "Admins read tile images" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'gach-anh' AND public.has_role(auth.uid(), 'admin'::public.app_role));

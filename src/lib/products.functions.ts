@@ -71,7 +71,10 @@ async function signPhotos(client: Client, paths: string[]): Promise<Map<string, 
   if (unique.length === 0) return urls;
 
   try {
-    const { data } = await client.storage.from(IMAGE_BUCKET).createSignedUrls(unique, 60 * 60);
+    // Kho ảnh riêng tư: chỉ server được ký link xem cho ảnh của sản phẩm công khai.
+    void client;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin.storage.from(IMAGE_BUCKET).createSignedUrls(unique, 60 * 60);
     (data ?? []).forEach((entry, i) => {
       const path = unique[i];
       if (entry?.signedUrl && path) urls.set(path, entry.signedUrl);
