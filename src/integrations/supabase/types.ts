@@ -23,6 +23,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           image_path?: string | null
@@ -53,6 +54,7 @@ export type Database = {
           product_name: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -103,6 +105,7 @@ export type Database = {
           sort_order: number
           tag: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           color?: string
@@ -157,6 +160,7 @@ export type Database = {
           updated_at: string
           zalo: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           hours?: string
@@ -183,6 +187,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
